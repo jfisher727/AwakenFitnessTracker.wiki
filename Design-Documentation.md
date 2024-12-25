@@ -1,3 +1,5 @@
+
+***
 Build an app that is allows users to build and track workouts. The app will also allow users see their past performances and one rep max for exercises.
 
 ### Possible Name - AwakenFit
@@ -91,70 +93,4 @@ Describes the amount of weight that a user lifted in a particular set or exercis
 8. Users should be able to see what their upcoming workouts are, if a plan is currently active
 
 ## Diagrams
-```plantuml
-class User {
-	String username
-	String firstname
-	String lastname
-	String password
-	String email
-}
-class FitnessUser {
-	User user
-	String activation_code
-	Datetime activation_datetime
-}
-class Movement {
-	String name
-	String description
-	Enum primary_muscle_group
-	Enum secondary_muscle_group
-	Enum equipment_type
-	Enum exercise_type
-}
-class Exercise {
-	Movement movement
-	Int intensity
-	String notes
-}
-class Set {
-	Exercise exercise
-	Workout workout
-	Enum set_type
-	Int duration
-	Int reps
-	Int weight
-	Int sequence_number
-}
-class Workout {
-	User user
-	Datetime start_time
-	Datetime end_time
-	Boolean template
-	String notes
-}
-class WorkoutPlan {
-	User user
-}
-class WorkoutPlanBlock {
-	Enum format
-	Int ordering
-}
-class WorkoutPlanDay {
-	Int ordering
-	WorkoutPlanBlock block
-	Workout workout
-}
-
-note bottom of User : User is the default\n Django user model
-
-Workout "many" --* "1" User : references
-Set "many" --* "1" Workout : references
-Set "many" --* "1" Exercise : references
-Exercise "many" --* "1" Movement : references
-FitnessUser "1" --> "1" User
-WorkoutPlan "many" --* "1" User
-WorkoutPlanBlock "many" --* "1" WorkoutPlan
-WorkoutPlanDay "many" --* "many" WorkoutPlanBlock
-Workout "1" --* "many" WorkoutPlanDay
-```
+![Models Diagram](https://www.plantuml.com/plantuml/svg/XLF1RjmW43sRhq1xh9H3hZrKKPHKwg5IfLNLIoMBXV661XXt6BArelnxZHSJsxjLBmOUZ_VU3FWkiY9EtWdjL8poUmIIhwBPCzbmb6bS1kMX0fsbo2l4gGtGZped95C1yCewyLOSFbiE4EDiD8tPfjALPlkYs69eDPfHzq4niFMmt345gx9VyGKy15w4NwKo43NPFXyMpMD8NlPalQAXzIbg1-sHCFLbAuB6OFwn2R-JxRDLoqCFC_W7IDi84rP3FHOqXwe1VPc8vikuie4XHCl3UsnaY5LY3rD9ir8r4iqFf6TCB4_diKQVSsLrasZgrtb5qCVpx0Js-5GInB4W21hQyVW1g3eN_SqbrSkO7awRfmiGWYdGFQ835II3xvrYk5fUDVdcL5WRNI7SEzJFcJKLsY5vLKf0Cf35hvrwK8DytT2Q2zL3_bxsz4s8d5SUa1czn4vE2J-U1nibFu4qqAda-6UG3xzKEE9KWFHem0anA-wy2iDEtjnyaBlRtIn3q07bvaUnXmjIEVi_NdrcQs95D-pw45VinMyviZBxKmqg5kswLeZOjdDBMkoBpTKic6Mw5NjluUqbhmg9EmWcUVSN)
