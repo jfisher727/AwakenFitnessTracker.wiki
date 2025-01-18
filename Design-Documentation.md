@@ -2,7 +2,8 @@
 ***
 Build an app that is allows users to build and track workouts. The app will also allow users see their past performances and one rep max for exercises.
 
-### Possible Name - AwakenFit
+### AwakenFit
+Like the main character from Solo Leveling, Sung Jin-woo, you have unlimited potential. Unlock it with AwakenFit. 
 ## Technologies
 - Django
 	- We'll leverage Django as our primary backend
